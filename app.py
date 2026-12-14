@@ -70,7 +70,7 @@ with st.sidebar:
 
     st.header("Edição")
     if not senha_cfg:
-        st.markdown("<div class='tr-aviso'>Edição desativada: defina <b>123@trigo</b> nos secrets ou no ambiente.</div>",
+        st.markdown("<div class='tr-aviso'>Edição desativada: defina <b>EDIT_PASSWORD</b> nos secrets ou no ambiente.</div>",
                     unsafe_allow_html=True)
     elif st.session_state["editor"]:
         st.success("Edição liberada nesta sessão.")
@@ -100,7 +100,7 @@ df = dados.aplicar_edicoes(base, store.edicoes())
 st.markdown(tema.cabecalho(), unsafe_allow_html=True)
 st.markdown("<div class='tr-faixa'></div>", unsafe_allow_html=True)
 if aviso:
-    st.markdown(f"<div class='tr-aviso'>A fonte online está indisponível; usando o arquivo local. Detalhe: {aviso[:160]}</div>",
+    st.markdown(f"<div class='tr-aviso'>O SharePoint não respondeu; usando o arquivo local. Detalhe: {aviso[:160]}</div>",
                 unsafe_allow_html=True)
 
 # ------------------------------------------------------------------ detalhes / edição
@@ -271,3 +271,4 @@ st.markdown(
     f"{int(df['editado'].sum())} com edição feita no site.</div>",
     unsafe_allow_html=True,
 )
+
